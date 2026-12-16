@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List &amp; Daftar Keinginan</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>To Do List &amp; Daftar Keinginan</h1>
+      <p class="subtitle">Kelola tugas harian dan target keinginan secara terstruktur.</p>
+    </header>
+
+    <section class="card" aria-label="Tambah Task Baru">
+      <form id="todo-form" class="todo-form">
+        <div class="field-group">
+          <label for="task-title">Judul Task / Keinginan</label>
+          <input
+            type="text"
+            id="task-title"
+            name="title"
+            placeholder="Contoh: Menyelesaikan submisi tugas web"
+            required
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="task-category">Kategori</label>
+            <select id="task-category" name="category">
+              <option value="Tugas">Tugas</option>
+              <option value="Keinginan">Keinginan</option>
+              <option value="Belajar">Belajar</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="task-priority">Prioritas</label>
+            <select id="task-priority" name="priority">
+              <option value="Sedang">Sedang</option>
+              <option value="Tinggi">Tinggi</option>
+              <option value="Rendah">Rendah</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Tambah Task</button>
+      </form>
+    </section>
+
+    <section class="toolbar" aria-label="Filter dan Statistik">
+      <div class="filter-group" role="group" aria-label="Filter status task">
+        <button type="button" class="filter-btn is-active" data-filter="all">Semua</button>
+        <button type="button" class="filter-btn" data-filter="active">Belum Selesai</button>
+        <button type="button" class="filter-btn" data-filter="completed">Sudah Dikerjakan</button>
+      </div>
+      <p id="task-summary" class="task-summary">0 dari 0 task selesai</p>
+    </section>
+
+    <section class="card" aria-label="Daftar Task">
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-state" class="empty-state">Belum ada task. Tambahkan task pertama kamu di atas.</p>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
